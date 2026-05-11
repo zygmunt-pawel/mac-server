@@ -47,6 +47,33 @@ To undo:
 
 Toggle individual sections via the `ENABLE_*` flags at the top of `apply.sh`.
 
+## Measured impact (M1 Mac mini, 16 GB)
+
+Real run on a Mac mini that had been up a while with the default macOS
+background workload (Spotlight indexing, Photos analysis, Apple Intelligence
+preloads, etc.):
+
+| Metric | Before | After (1 min post-reboot) |
+|--------|--------|----------------------------|
+| Used RAM (App + Wired + Compressed) | ~8.8 GB | ~1.93 GB |
+| Free RAM | ~770 MB | ~11.78 GB |
+| ANECompilerService | 788 MB | gone |
+| mediaanalysisd | 352 MB | gone |
+| photolibraryd | 193 MB | gone |
+| Spotlight + corespotlightd + spotlightknowledged | ~500 MB combined | gone |
+
+Verified `pmset -g`:
+
+```
+sleep        0 (sleep prevented by powerd)
+disksleep    0
+displaysleep 0
+powernap     0
+autorestart  1
+womp         1
+tcpkeepalive 1
+```
+
 ## What it does NOT do
 
 These need GUI clicks (can't be scripted reliably):
